@@ -70,6 +70,10 @@ jobs:
         with:
           context: ./${{ matrix.service }}
           push: true
+          platforms: linux/amd64
+          # Attestation manifests (unknown/unknown platform) confuse k3s containerd
+          provenance: false
+          sbom: false
           tags: |
             ghcr.io/${{ env.OWNER_LC }}/ai-task-${{ matrix.service }}:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LC }}/ai-task-${{ matrix.service }}:latest
